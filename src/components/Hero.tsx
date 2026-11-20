@@ -4,6 +4,8 @@ import './Hero.css';
 
 interface Props { onOpenMenu: () => void }
 
+const PEDIX_URL = 'https://lodelarmenio.pedix.app/';
+
 export default function Hero({ onOpenMenu }: Props) {
   return (
     <header className="hero">
@@ -16,11 +18,25 @@ export default function Hero({ onOpenMenu }: Props) {
           <img src={images.mascot} alt="Mascota de Lo del Armenio: un wrap sonriente" />
         </div>
 
-        <button type="button" className="cta" onClick={onOpenMenu}>
-          <Icon src={icons.book} className="cta__book" />
-          <span className="cta__sep" aria-hidden="true" />
-          <span className="cta__text">Ver la carta</span>
-        </button>
+        <div className="hero__actions">
+          <button type="button" className="cta cta--carta" onClick={onOpenMenu}>
+            <Icon src={icons.book} className="cta__icon" />
+            <span className="cta__sep" aria-hidden="true" />
+            <span className="cta__text">Ver la carta</span>
+          </button>
+
+          <a
+            className="cta cta--pedix"
+            href={PEDIX_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Hacé tu pedido online en Pedix"
+          >
+            <Icon src={icons.bag} className="cta__icon" />
+            <span className="cta__sep" aria-hidden="true" />
+            <span className="cta__text">Pedix</span>
+          </a>
+        </div>
       </div>
     </header>
   );
