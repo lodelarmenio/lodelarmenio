@@ -12,7 +12,7 @@ export const locations: Location[] = [
     street: 'Libertad 1544',
     area: 'Barrio Gral Paz',
     whatsapp: '5493513595304',
-    whatsappMessage: '¡Hola! Quería hacer un pedido.',
+    whatsappMessage: '',
     mapQuery: 'Libertad 1544, General Paz, Córdoba, Argentina',
   },
   
@@ -22,6 +22,7 @@ export const locations: Location[] = [
     street: "Av. O'Higgins 5790",
     area: 'Camino a San Carlos',
     whatsapp: '+5493512185800',
+    whatsappMessage: '',
     mapQuery: "Av. O'Higgins 5790, X5014IIL Córdoba, Argentina",
   },
 ];
