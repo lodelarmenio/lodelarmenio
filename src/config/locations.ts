@@ -9,7 +9,7 @@ import { menuGralPazPdf, menuOhiggingsPdf } from '../assets';
 export const locations: Location[] = [
   {
     id: 'gral-paz',
-    label: 'Nuestra sede principal',
+    label: 'Sede principal',
     street: 'Libertad 1544',
     area: 'Barrio Gral Paz',
     whatsapp: '5493513595304',
