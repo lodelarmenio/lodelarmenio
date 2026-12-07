@@ -8,18 +8,22 @@ import Social from './components/Social';
 const MenuModal = lazy(() => import('./components/MenuModal'));
 
 export default function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [selectedMenu, setSelectedMenu] = useState<{ file: string; title: string } | null>(null);
   return (
     <>
       <main className="page">
-        <Hero onOpenMenu={() => setMenuOpen(true)} />
-        <Locations />
+        <Hero />
+        <Locations onOpenMenu={(file, title) => setSelectedMenu({ file, title })} />
         <Social />
       </main>
       <Footer />
-      {menuOpen && (
+      {selectedMenu && (
         <Suspense fallback={null}>
-          <MenuModal onClose={() => setMenuOpen(false)} />
+          <MenuModal
+            file={selectedMenu.file}
+            title={selectedMenu.title}
+            onClose={() => setSelectedMenu(null)}
+          />
         </Suspense>
       )}
     </>

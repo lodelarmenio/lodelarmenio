@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Document, Page, pdfjs } from 'react-pdf';
-import { icons, menuPdf } from '../assets';
+import { icons } from '../assets';
 import Icon from './Icon';
 import './MenuModal.css';
 
@@ -22,9 +22,9 @@ const WHEEL_ZOOMS_WITHOUT_CTRL = false;
 
 const clamp = (v: number) => Math.min(MAX_SCALE, Math.max(MIN_SCALE, v));
 
-interface Props { onClose: () => void }
+interface Props { file: string; title: string; onClose: () => void }
 
-export default function MenuModal({ onClose }: Props) {
+export default function MenuModal({ file, title, onClose }: Props) {
   const bodyRef = useRef<HTMLDivElement>(null);
   const zoomRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -212,18 +212,18 @@ export default function MenuModal({ onClose }: Props) {
       className={`modal ${closing ? 'is-closing' : ''}`}
       role="dialog"
       aria-modal="true"
-      aria-label="Carta del restaurante"
+      aria-label={`Carta de ${title}`}
       onMouseDown={(e) => { if (e.target === e.currentTarget) requestClose(); }}
     >
       <div className="modal__panel">
         <div className="modal__bar">
-          <h2>Nuestra carta</h2>
+          <h2>Carta: {title}</h2>
           <div className="modal__tools" role="group" aria-label="Zoom">
             <button type="button" className="modal__zbtn" onClick={() => step(1 / BUTTON_STEP)} disabled={scale <= MIN_SCALE} aria-label="Alejar">−</button>
             <span className="modal__zval" aria-live="polite">{percent}%</span>
             <button type="button" className="modal__zbtn" onClick={() => step(BUTTON_STEP)} disabled={scale >= MAX_SCALE} aria-label="Acercar">+</button>
           </div>
-          <a className="modal__dl" href={menuPdf} download="Carta-Lo-del-Armenio.pdf" aria-label="Descargar carta">
+          <a className="modal__dl" href={file} download={`Carta-${title}.pdf`} aria-label="Descargar carta">
             <Icon src={icons.download} /> <span>Descargar</span>
           </a>
           <button ref={closeRef} type="button" className="modal__close" onClick={requestClose} aria-label="Cerrar carta">
@@ -243,12 +243,12 @@ export default function MenuModal({ onClose }: Props) {
           {failed ? (
             <p className="modal__msg">
               No pudimos mostrar la carta acá.{' '}
-              <a href={menuPdf} target="_blank" rel="noopener noreferrer">Abrila en una pestaña nueva</a>.
+              <a href={file} target="_blank" rel="noopener noreferrer">Abrila en una pestaña nueva</a>.
             </p>
           ) : (
             <div ref={zoomRef} className="modal__zoom" style={{ width: baseWidth * scale }}>
               <Document
-                file={menuPdf}
+                file={file}
                 loading={<p className="modal__msg">Cargando carta…</p>}
                 error={<p className="modal__msg">No se pudo cargar la carta.</p>}
                 onLoadSuccess={({ numPages }) => setPages(numPages)}

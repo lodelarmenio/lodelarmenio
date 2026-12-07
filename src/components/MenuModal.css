@@ -1,7 +1,7 @@
 .modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; background: rgba(17, 21, 20, 0.72); backdrop-filter: blur(6px); animation: fade 0.2s ease-out both; }
 .modal__panel { display: flex; flex-direction: column; width: min(980px, 100%); height: min(94svh, 100%); background: var(--cream); border-radius: calc(var(--radius-card) * 2) calc(var(--radius-card) * 2) 0 0; overflow: hidden; animation: sheet 0.4s var(--ease-out) both; }
 .modal__bar { display: flex; align-items: center; gap: 10px; padding: 14px 14px 14px 20px; border-bottom: 2px solid var(--ink); background: var(--orange); }
-.modal__bar h2 { flex: 1; margin: 0; font-family: var(--font-script); font-weight: 400; font-size: 26px; }
+.modal__bar h2 { flex: 1; margin: 0; font-family: var(--font-ui); font-weight: 400; font-size: 26px; color:#2a2d2c}
 .modal__dl, .modal__close { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; background: var(--ink); color: var(--white); text-decoration: none; font-weight: 700; font-size: 13px; }
 .modal__dl { padding: 10px 16px; }
 .modal__close { width: 42px; height: 42px; justify-content: center; }
@@ -33,6 +33,7 @@
 @media (max-width: 520px) {
   .modal__bar { gap: 6px; padding-left: 14px; }
   .modal__bar h2 { font-size: 20px; }
-  .modal__zval, .modal__dl span { display: none; }
+  .modal__zval, .modal__dl > span:not(.icon) { display: none; }
   .modal__dl { padding: 0; width: 42px; height: 42px; justify-content: center; }
+  .modal__dl .icon { background-color: #fff; }
 }

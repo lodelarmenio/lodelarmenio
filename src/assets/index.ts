@@ -25,8 +25,8 @@ import iconClose from './svg/icon-close.svg';
 import iconDownload from './svg/icon-download.svg';
 import iconBag from './svg/icon-bag.svg';
 
-/** Carta en PDF: reemplazá src/assets/menu/carta.pdf */
-import menuPdf from './menu/carta.pdf?url';
+import menuGralPazPdf from './menu/carta-gral-paz.pdf?url';
+import menuOhiggingsPdf from './menu/carta-ohiggings.pdf?url';
 
 export const images = { logo, mascot, seguinos };
 export const deco = { sparks, wave, patternBorder, mapPattern };
@@ -35,4 +35,4 @@ export const icons = {
   instagram: iconInstagram, tiktok: iconTiktok, building: iconBuilding,
   mail: iconMail, phone: iconPhone, close: iconClose, download: iconDownload,
 };
-export { menuPdf };
+export { menuGralPazPdf, menuOhiggingsPdf };

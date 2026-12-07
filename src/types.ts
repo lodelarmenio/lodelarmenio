@@ -14,6 +14,8 @@ export interface Location {
   mapQuery?: string;
   /** Link directo a Google Maps (opcional, pisa a mapQuery para el click) */
   mapsUrl?: string;
+  /** PDF de la carta correspondiente a esta sucursal */
+  menuPdf: string;
 }
 
 export interface SocialLink {

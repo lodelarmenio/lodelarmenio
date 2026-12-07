@@ -1,4 +1,5 @@
 import type { Location } from '../types';
+import { menuGralPazPdf, menuOhiggingsPdf } from '../assets';
 
 /**
  * SEDES. Cada objeto de esta lista genera una card con su dirección,
@@ -14,6 +15,7 @@ export const locations: Location[] = [
     whatsapp: '5493513595304',
     whatsappMessage: '¡Hola! Quería hacer un pedido.',
     mapQuery: 'Libertad 1544, General Paz, Córdoba, Argentina',
+    menuPdf: menuGralPazPdf,
   },
   
   {
@@ -21,7 +23,8 @@ export const locations: Location[] = [
     label: 'Sede Zona Sur',
     street: "Av. O'Higgins 5790",
     area: 'Camino a San Carlos',
-    whatsapp: '+5493512185800',
+    whatsapp: '5493512185800',
     mapQuery: "Av. O'Higgins 5790, X5014IIL Córdoba, Argentina",
+    menuPdf: menuOhiggingsPdf,
   },
 ];

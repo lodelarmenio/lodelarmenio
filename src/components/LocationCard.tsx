@@ -4,16 +4,20 @@ import type { Location } from '../types';
 import Icon from './Icon';
 import './LocationCard.css';
 
-interface Props { location: Location; index: number }
+interface Props {
+  location: Location;
+  index: number;
+  onOpenMenu: (file: string, title: string) => void;
+}
 
-export default function LocationCard({ location, index }: Props) {
+export default function LocationCard({ location, index, onOpenMenu }: Props) {
   const { ref, shown } = useReveal<HTMLElement>();
   const query = encodeURIComponent(
     location.mapQuery ?? `${location.street}, ${location.area}, Argentina`,
   );
   const embedUrl = `https://www.google.com/maps?q=${query}&z=16&output=embed`;
   const mapsUrl = location.mapsUrl ?? `https://www.google.com/maps/search/?api=1&query=${query}`;
-  const waText = encodeURIComponent(location.whatsappMessage ?? '¡Hola! Quería hacer una consulta.');
+  const waText = encodeURIComponent(location.whatsappMessage ?? '¡Hola! Quería hacer un pedido.');
   const waUrl = `https://wa.me/${location.whatsapp}?text=${waText}`;
 
   return (
@@ -36,11 +40,21 @@ export default function LocationCard({ location, index }: Props) {
         <span className="loc__rule" aria-hidden="true" />
       </div>
 
-      <a className="loc__wa" href={waUrl} target="_blank" rel="noopener noreferrer">
-        <Icon src={icons.whatsapp} className="loc__wa-icon" />
-        <span>Hacé tu pedido</span>
-        <Icon src={icons.arrow} className="loc__wa-arrow" />
-      </a>
+      <div className="loc__actions">
+        <a className="loc__wa" href={waUrl} target="_blank" rel="noopener noreferrer">
+          <Icon src={icons.whatsapp} className="loc__wa-icon" />
+          <span>Hacé tu pedido</span>
+          <Icon src={icons.arrow} className="loc__wa-arrow" />
+        </a>
+        <button
+          className="loc__menu"
+          type="button"
+          onClick={() => onOpenMenu(location.menuPdf, location.label)}
+        >
+          <Icon src={icons.book} className="loc__menu-icon" />
+          <span>Ver la carta</span>
+        </button>
+      </div>
 
       <a
         className="loc__map"
