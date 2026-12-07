@@ -4,7 +4,7 @@ import './Hero.css';
 
 interface Props { onOpenMenu: () => void }
 
-const PEDIX_URL = 'https://lodelarmenio.pedix.app/';
+const PEDIX_URL = 'https://pedix.app/lo-del-armenio';
 
 export default function Hero({ onOpenMenu }: Props) {
   return (
