@@ -1,5 +1,5 @@
 import type { Location } from '../types';
-import { menuGralPazPdf, menuOhiggingsPdf } from '../assets';
+import { menuGralPazPdf, menuOhigginsPdf } from '../assets';
 
 /**
  * SEDES. Cada objeto de esta lista genera una card con su dirección,
@@ -19,12 +19,12 @@ export const locations: Location[] = [
   },
   
   {
-    id: 'zona-sur',
-    label: 'Sede Zona Sur',
+    id: 'ohiggins',
+    label: "Sede O'Higgins",
     street: "Av. O'Higgins 5790",
     area: 'Camino a San Carlos',
     whatsapp: '5493512185800',
     mapQuery: "Av. O'Higgins 5790, X5014IIL Córdoba, Argentina",
-    menuPdf: menuOhiggingsPdf,
+    menuPdf: menuOhigginsPdf,
   },
 ];
